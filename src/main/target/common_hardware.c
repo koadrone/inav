@@ -133,7 +133,7 @@
         #define SPL06_I2C_BUS BARO_I2C_BUS
       #endif
       #if !defined(SPL06_I2C_ADDR)
-        #define SPL06_I2C_ADDR (0x76)
+        #define SPL06_I2C_ADDR (0x77)
       #endif
       BUSDEV_REGISTER_I2C(busdev_spl06,     DEVHW_SPL06,        SPL06_I2C_BUS,      SPL06_I2C_ADDR,     NONE,           DEVFLAGS_NONE,      0);
     #endif

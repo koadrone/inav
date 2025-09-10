@@ -31,8 +31,6 @@
 
 #if defined(USE_BARO_SPL06)
 
-// SPL06, address 0x76
-
 typedef struct {
     int16_t c0;
     int16_t c1;
@@ -43,6 +41,8 @@ typedef struct {
     int16_t c20;
     int16_t c21;
     int16_t c30;
+    int16_t c31;    // SPA06
+    int16_t c40;    // SPA06
 } spl06_coeffs_t;
 
 
@@ -137,8 +137,12 @@ static float spl06_compensate_pressure(int32_t pressure_raw, int32_t temperature
     const float p_raw_sc = (float)pressure_raw / spl06_raw_value_scale_factor(SPL06_PRESSURE_OVERSAMPLING);
     const float t_raw_sc = (float)temperature_raw / spl06_raw_value_scale_factor(SPL06_TEMPERATURE_OVERSAMPLING);
 
-    const float pressure_cal = (float)spl06_cal.c00 + p_raw_sc * ((float)spl06_cal.c10 + p_raw_sc * ((float)spl06_cal.c20 + p_raw_sc * spl06_cal.c30));
-    const float p_temp_comp = t_raw_sc * ((float)spl06_cal.c01 + p_raw_sc * ((float)spl06_cal.c11 + p_raw_sc * spl06_cal.c21));
+    //const float pressure_cal = (float)spl06_cal.c00 + p_raw_sc * ((float)spl06_cal.c10 + p_raw_sc * ((float)spl06_cal.c20 + p_raw_sc * spl06_cal.c30));
+    //const float p_temp_comp = t_raw_sc * ((float)spl06_cal.c01 + p_raw_sc * ((float)spl06_cal.c11 + p_raw_sc * spl06_cal.c21));
+
+    // SPA06
+    const float pressure_cal = (float)spl06_cal.c00 + p_raw_sc * ((float)spl06_cal.c10 + p_raw_sc * ((float)spl06_cal.c20 + p_raw_sc * ((float)spl06_cal.c30 + p_raw_sc * spl06_cal.c40)));
+    const float p_temp_comp = t_raw_sc * ((float)spl06_cal.c01 + p_raw_sc * ((float)spl06_cal.c11 + p_raw_sc * ((float)spl06_cal.c21) + p_raw_sc * spl06_cal.c31));
 
     return pressure_cal + p_temp_comp;
 }
@@ -193,6 +197,10 @@ static bool read_calibration_coefficients(baroDev_t *baro) {
     spl06_cal.c20 = ((uint16_t)caldata[12] << 8) | (uint16_t)caldata[13];
     spl06_cal.c21 = ((uint16_t)caldata[14] << 8) | (uint16_t)caldata[15];
     spl06_cal.c30 = ((uint16_t)caldata[16] << 8) | (uint16_t)caldata[17];
+
+    // SPA06
+    spl06_cal.c31 = (caldata[18] & 0x80 ? 0xF000 : 0) | ((uint16_t)caldata[18] << 4) | (((uint16_t)caldata[19] & 0xF0) >> 4);
+    spl06_cal.c40 = ((caldata[19] & 0x8 ? 0xF000 : 0) | ((uint16_t)caldata[19] & 0x0F) << 8) | (uint16_t)caldata[20];
 
     return true;
 }

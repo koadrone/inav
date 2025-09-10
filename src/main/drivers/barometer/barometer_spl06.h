@@ -18,9 +18,11 @@
 #pragma once
 
 #if !defined(SPL06_I2C_ADDR)
-#define SPL06_I2C_ADDR                         0x76
+//#define SPL06_I2C_ADDR                         0x76
+#define SPL06_I2C_ADDR                         0x77		// SPA06
 #endif
-#define SPL06_DEFAULT_CHIP_ID                  0x10
+//#define SPL06_DEFAULT_CHIP_ID                  0x10
+#define SPL06_DEFAULT_CHIP_ID                  0x11		// SPA06
 
 #define SPL06_PRESSURE_START_REG               0x00
 #define SPL06_PRESSURE_LEN                     3       // 24 bits, 3 bytes
@@ -41,7 +43,8 @@
 #define SPL06_RST_REG                          0x0C    // Softreset Register
 #define SPL06_CHIP_ID_REG                      0x0D    // Chip ID Register
 #define SPL06_CALIB_COEFFS_START               0x10
-#define SPL06_CALIB_COEFFS_END                 0x21
+//#define SPL06_CALIB_COEFFS_END                 0x21
+#define SPL06_CALIB_COEFFS_END                 0x24    // SPA06
 
 #define SPL06_CALIB_COEFFS_LEN                 (SPL06_CALIB_COEFFS_END - SPL06_CALIB_COEFFS_START + 1)
 
