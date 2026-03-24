@@ -119,7 +119,8 @@
 #define USE_SDCARD_SDIO
 #define SDCARD_SDIO_DEVICE      	SDIODEV_1
 #define SDCARD_SDIO_4BIT
-
+#define SDCARD_SDIO_NORMAL_SPEED
+//#define SDCARD_SDIO2_CMD_ALT
 #define ENABLE_BLACKBOX_LOGGING_ON_SDCARD_BY_DEFAULT
 
 // *************** ADC ***************
